@@ -111,7 +111,7 @@
   function startApp() {
     show("app");
     $("who").innerHTML = `<span>${esc(me.email)} · ${me.role === "admin" ? "správce" : "editor"}</span>
-      <button class="btn" type="button" id="logout">Odhlásit</button><a href="/">veřejný přehled</a>`;
+      <a href="/">Veřejný přehled</a><button class="btn small" type="button" id="logout">Odhlásit</button>`;
     $("logout").addEventListener("click", async () => { await api("POST", "/api/v1/auth/logout"); location.reload(); });
     $("pw-user").value = me.email;
     $("tab-people").hidden = me.role !== "admin";
@@ -161,12 +161,12 @@
     const server = `${location.origin}/api/v1/ingest`;
     box.innerHTML = `<b>${isNew ? "Váha přidána." : "Nový token vydán, starý přestal platit."} Token se zobrazí jen teď.</b>
       <pre id="tok-text">ID váhy: ${esc(id)}\nToken:   ${esc(token)}\nServer:  ${esc(server)}</pre>
-      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+      <div class="row">
         <button class="btn" type="button" data-copy="#tok-text">Kopírovat</button>
         <a class="btn" href="/flash/#id=${encodeURIComponent(id)}&token=${encodeURIComponent(token)}">Nastavit váhu</a>
         <button class="btn" type="button" id="tok-close">Hotovo</button>
       </div>
-      <p class="note" style="margin:0">Tlačítko Nastavit váhu otevře nastavení s už vyplněným ID a tokenem, stačí připojit váhu přes USB a uložit.${isNew ? "" : " Váha s předchozím tokenem přestane posílat data, dokud ho nezměníte i v ní."}</p>`;
+      <p class="note">Tlačítko Nastavit váhu otevře nastavení s už vyplněným ID a tokenem, stačí připojit váhu přes USB a uložit.${isNew ? "" : " Váha s předchozím tokenem přestane posílat data, dokud ho nezměníte i v ní."}</p>`;
     box.hidden = false;
     wireCopy(box);
     $("tok-close").addEventListener("click", () => { box.hidden = true; box.innerHTML = ""; });

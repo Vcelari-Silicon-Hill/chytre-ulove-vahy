@@ -48,23 +48,20 @@
       return;
     }
     el.innerHTML = state.scales.map((s) => {
-      const temp = s.t_cell != null ? `${fmt1.format(s.t_cell)} °C` : "–";
-      const bat = s.battery_pct != null ? `${s.battery_pct} % · ${fmt2.format(s.vbat)} V` : "–";
-      return `<button type="button" class="card" data-id="${esc(s.id)}" aria-current="${s.id === state.selected}">
-        <div class="head"><span class="name">${esc(s.name)}</span><span class="chip ${s.status}">${STATUS[s.status] || s.status}</span></div>
-        ${s.location ? `<div class="loc">${esc(s.location)}</div>` : ""}
-        <div class="big">${kg(s.kg)} <small>kg</small></div>
-        <dl class="rows">
-          <dt>za 24 hodin</dt><dd>${signed(s.change_24h)}</dd>
-          <dt>za týden</dt><dd>${signed(s.change_7d)}</dd>
-          <dt>teplota pod úlem</dt><dd>${temp}</dd>
-          <dt>baterie</dt><dd>${bat}</dd>
-          <dt>poslední data</dt><dd>${ago(s.last_seen, now)}</dd>
-        </dl>
-        ${sparkPath(s.spark)}
+      const extra = [ago(s.last_seen, now)];
+      if (s.battery_pct != null) extra.push(`baterie ${s.battery_pct} %`);
+      if (s.t_cell != null) extra.push(`pod úlem ${fmt1.format(s.t_cell)} °C`);
+      return `<button type="button" class="item" data-id="${esc(s.id)}" aria-current="${s.id === state.selected}">
+        <span>
+          <span class="pname">${esc(s.name)}</span>
+          ${s.location ? `<span class="pdesc">${esc(s.location)}</span>` : ""}
+          <span class="stat"><i class="dot ${s.status}"></i><b>${STATUS[s.status] || s.status}</b>${extra.map((x) => `<span>· ${x}</span>`).join("")}</span>
+        </span>
+        <span>${sparkPath(s.spark)}</span>
+        <span class="wt"><strong>${kg(s.kg)} <small>kg</small></strong><span>24 h ${signed(s.change_24h)} · týden ${signed(s.change_7d)}</span></span>
       </button>`;
     }).join("");
-    el.querySelectorAll(".card").forEach((b) => b.addEventListener("click", () => select(b.dataset.id, true)));
+    el.querySelectorAll(".item").forEach((b) => b.addEventListener("click", () => select(b.dataset.id, true)));
   }
 
   async function loadOverview() {
@@ -74,7 +71,7 @@
     document.title = data.title;
     $("title").textContent = data.title;
     if (data.repo) $("repo").href = data.repo;
-    $("meta").innerHTML = `aktualizováno ${fmtTime.format(new Date(data.now * 1000))}<br>${data.scales.length} ${data.scales.length === 1 ? "váha" : data.scales.length < 5 ? "váhy" : "vah"}`;
+    $("meta").innerHTML = `Aktualizováno ${fmtTime.format(new Date(data.now * 1000))} · ${data.scales.length} ${data.scales.length === 1 ? "váha" : data.scales.length < 5 ? "váhy" : "vah"}`;
     const fromHash = decodeURIComponent(location.hash.slice(1));
     if (!state.selected) state.selected = state.scales.some((s) => s.id === fromHash) ? fromHash : state.scales[0]?.id || null;
     renderCards(data.now);
@@ -83,7 +80,7 @@
   function select(id, scroll) {
     state.selected = id;
     if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + encodeURIComponent(id));
-    document.querySelectorAll(".card").forEach((c) => c.setAttribute("aria-current", String(c.dataset.id === id)));
+    document.querySelectorAll(".item").forEach((c) => c.setAttribute("aria-current", String(c.dataset.id === id)));
     loadSeries().then(() => { if (scroll) $("detail").scrollIntoView({ behavior: "smooth", block: "start" }); });
   }
 
@@ -104,7 +101,7 @@
     const ev = state.series.events.slice().reverse();
     $("events").innerHTML = ev.length
       ? ev.map((e) => `<li><time>${fmtTime.format(new Date(e.ts * 1000))}</time><span>${KIND[e.kind] || e.kind}</span><span class="num">${e.delta > 0 ? "+" : "−"}${fmt1.format(Math.abs(e.delta))} kg</span></li>`).join("")
-      : `<li class="note">Žádné skoky ani možné roje.</li>`;
+      : `<li class="none">Žádné skoky ani možné roje.</li>`;
   }
 
   const fmtHM = new Intl.DateTimeFormat("cs-CZ", { hour: "2-digit", minute: "2-digit" });
@@ -121,8 +118,8 @@
     const grid = { stroke: css("--line"), width: 1 };
     const ticks = { stroke: css("--line"), width: 1 };
     return [
-      { stroke: css("--muted"), grid, ticks, font: `12px ${css("--font-body")}`, values: timeTicks },
-      { stroke: css("--muted"), grid, ticks, font: `12px ${css("--font-body")}`, size: 56, values: (u, v) => v.map((x) => x == null ? "" : `${nf.format(x)} ${unit}`) },
+      { stroke: css("--muted"), grid, ticks, font: `13px ${css("--font-body")}`, values: timeTicks },
+      { stroke: css("--muted"), grid, ticks, font: `13px ${css("--font-body")}`, size: 66, values: (u, v) => v.map((x) => x == null ? "" : `${nf.format(x)} ${unit}`) },
     ];
   }
 
@@ -132,7 +129,7 @@
         draw: [(u) => {
           const ctx = u.ctx;
           ctx.save();
-          ctx.strokeStyle = css("--accent");
+          ctx.strokeStyle = css("--ink");
           ctx.setLineDash([4, 4]);
           ctx.lineWidth = 1 * devicePixelRatio;
           for (const e of events) {
@@ -173,7 +170,10 @@
     state.charts.push(makeChart($("ch-weight"), 280, "kg",
       [{ label: "čistá", ...line("--chart-net", 2.2) }, { label: "naměřená", ...line("--chart-raw", 1.2, [4, 3]) }],
       [ts, s.net, s.kg], [eventMarkers(s.events)]));
-    state.charts.push(makeChart($("ch-temp"), 200, "°C",
+    // the temperature chart shows up only for scales that report a thermometer
+    const hasTemp = [...s.t_cell, ...s.t_box].some((v) => v != null);
+    $("box-temp").hidden = !hasTemp;
+    if (hasTemp) state.charts.push(makeChart($("ch-temp"), 200, "°C",
       [{ label: "pod úlem", ...line("--chart-cell") }, { label: "krabice", ...line("--chart-box", 1.6) }],
       [ts, s.t_cell, s.t_box]));
     state.charts.push(makeChart($("ch-bat"), 140, "V",
@@ -190,7 +190,6 @@
   });
   let resizeT;
   window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => state.series && drawCharts(), 150); });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => state.series && drawCharts());
   window.addEventListener("hashchange", () => {
     const id = decodeURIComponent(location.hash.slice(1));
     if (id && id !== state.selected && state.scales.some((s) => s.id === id)) select(id, false);

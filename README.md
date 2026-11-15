@@ -4,6 +4,16 @@ Otevřená úlová váha na solární napájení: měří hmotnost úlu a teplot
 
 *English: an open, solar-powered beehive scale (ESP32-C3 + NAU7802) with a small self-hosted server and a public dashboard. Firmware is flashed and configured from the browser. MIT licensed.*
 
+## Ukázka
+
+Snímky jsou pořízené s ukázkovými daty.
+
+![Přehled úlů](docs/screenshots/01-prehled.png)
+
+![Detail úlu s grafy hmotnosti a baterie](docs/screenshots/02-detail-ulu.png)
+
+Další snímky: [správa vah](docs/screenshots/03-sprava.png), [nastavení váhy](docs/screenshots/04-nastaveni-vahy.png), [Wi-Fi a kalibrace](docs/screenshots/05-nastaveni-wifi-kalibrace.png).
+
 ## Co je v repozitáři
 
 | Složka | Obsah |

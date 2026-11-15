@@ -4,48 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nastavení úlové váhy</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%23a8680f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 7v14l-12 7-12-7V9z' fill='%23f7c948'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/style.css">
 <style>
-.steps{display:grid;gap:16px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
-.step h2{margin:0;font-size:18px;border:0}
-.step p{margin:0;max-width:80ch}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 18px}
-.form label{display:grid;gap:3px;font-size:13.5px;color:var(--muted)}
-.form label.wide{grid-column:1/-1}
-input,select,textarea{font:14px var(--font-body);color:var(--fg);background:var(--bg);border:1px solid var(--line-strong);border-radius:7px;padding:7px 9px;width:100%}
-input[type=checkbox]{width:auto;margin:0 6px 0 0;vertical-align:-2px}
-textarea{font-family:var(--font-mono);font-size:12px;min-height:70px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.live div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.live b{display:block;font:600 22px var(--font-body);font-variant-numeric:tabular-nums}
-.live span{font-size:12px;color:var(--muted)}
-#log{background:#111418;color:#d7dbe0;font:12px/1.45 var(--font-mono);border-radius:8px;padding:10px;height:220px;overflow:auto;white-space:pre-wrap;margin:0}
-.warn{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 6px 6px 0}
-.status{font:600 13px var(--font-mono)}
-.status.on{color:var(--good)} .status.off{color:var(--muted)}
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem}
+.live div{background:var(--wax-soft);padding:.5rem .8rem}
+.live b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.live span{font-size:.9rem;color:var(--muted)}
+#log{background:var(--ink);color:var(--wax-soft);border-radius:4px;padding:.7rem;height:14rem;overflow:auto;word-break:normal;scrollbar-color:var(--line-strong) var(--ink)}
+.status{font-weight:700}
+.status.off{color:var(--muted)}
 fieldset{border:0;padding:0;margin:0;display:contents}
-esp-web-install-button button{font:600 14px var(--font-body)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div>
-      <div class="kicker">Chytré úly pro Silicon Hill · instalace a kalibrace</div>
+<header class="bar">
+  <a class="bar-name" href="/">Včelaři Silicon Hill</a>
+  <nav><a href="/">Přehled vah</a><a href="/admin/">Správa</a></nav>
+</header>
+<main class="wrap" style="--w:50rem">
+  <div class="card">
+    <div class="head">
       <h1>Nastavení úlové váhy</h1>
       <p class="sub">Firmware nahrajete a váhu nastavíte přímo z prohlížeče. Potřebujete Chrome nebo Edge na počítači a kabel USB-C, který umí přenášet data.</p>
     </div>
-    <div class="meta"><a href="/">← zpět na přehled vah</a></div>
-  </header>
+    <div class="body">
 
-  <div class="warn" id="nosupport" hidden>Tento prohlížeč neumí Web Serial. Otevřete stránku v Chrome nebo Edge na počítači (ne v telefonu).</div>
+  <div class="err" id="nosupport" hidden>Tento prohlížeč neumí Web Serial. Otevřete stránku v Chrome nebo Edge na počítači (ne v telefonu).</div>
 
-  <div class="steps">
-    <section class="step">
-      <h2><span class="n mono" style="color:var(--accent)">1</span> Nahrát firmware</h2>
+      <section class="sec">
+      <h2><span class="hexn">1</span>Nahrát firmware</h2>
       <p>Připojte Meteo Mini kabelem k počítači a klikněte na tlačítko. Prohlížeč se zeptá na sériový port, vyberte ten s ESP32-C3 (USB JTAG/serial). Při první instalaci zvolte smazání paměti, při aktualizaci ho nezaškrtávejte, jinak se smaže i nastavení a kalibrace.</p>
       <div class="row">
         <esp-web-install-button manifest="manifest.json">
@@ -58,8 +46,8 @@ esp-web-install-button button{font:600 14px var(--font-body)}
       <p class="note">Po nahrání zavřete okno instalátoru. Deska se restartuje a 10 minut čeká na nastavení.</p>
     </section>
 
-    <section class="step">
-      <h2><span class="n mono" style="color:var(--accent)">2</span> Připojit se k váze</h2>
+    <section class="sec">
+      <h2><span class="hexn">2</span>Připojit se k váze</h2>
       <p>Pokud je váha už nastavená, čeká na připojení jen 20 sekund po zapnutí. Stiskněte RESET (nebo odpojte a připojte USB) a pak hned klikněte na Připojit.</p>
       <div class="row">
         <button class="btn primary" id="connect" type="button">Připojit</button>
@@ -69,10 +57,10 @@ esp-web-install-button button{font:600 14px var(--font-body)}
       </div>
     </section>
 
-    <section class="step">
-      <h2><span class="n mono" style="color:var(--accent)">3</span> Wi-Fi a server</h2>
+    <section class="sec">
+      <h2><span class="hexn">3</span>Wi-Fi a server</h2>
       <p>Pro novou váhu nechte ID a token prázdné: když jste přihlášení ve <a href="/admin/">správě</a>, <b>Uložit do váhy</b> ji na serveru založí sama (s náhodným ID, název změníte později ve správě). Token je tajné heslo, kterým se váha prokazuje serveru; nikam ho nepište veřejně.</p>
-      <form class="form" id="cfg" autocomplete="off">
+      <form class="form cols" id="cfg" autocomplete="off">
         <label>ID váhy<input id="scale_id" placeholder="prázdné = vytvořit novou" autocomplete="off"></label>
         <label>Token<input id="token" type="password" placeholder="prázdné = vytvořit nový" autocomplete="new-password"></label>
         <label class="wide">Adresa serveru<input id="url" placeholder="https://…/api/v1/ingest"></label>
@@ -92,8 +80,8 @@ esp-web-install-button button{font:600 14px var(--font-body)}
         </label>
         <label>Interval měření (s)<input id="interval" type="number" min="60" step="60" value="900"></label>
       </form>
-      <label class="note"><input type="checkbox" id="showpw"> Zobrazit hesla a token</label>
-      <label class="note"><input type="checkbox" id="remember" checked> Zapamatovat Wi-Fi v tomto prohlížeči (i s heslem, nepoužívejte na cizím počítači)</label>
+      <label class="check"><input type="checkbox" id="showpw"> Zobrazit hesla a token</label>
+      <label class="check"><input type="checkbox" id="remember" checked> Zapamatovat Wi-Fi v tomto prohlížeči (i s heslem, nepoužívejte na cizím počítači)</label>
       <p class="note">Prázdné pole s heslem nebo tokenem se neuloží, váha si ponechá předchozí hodnotu.</p>
       <div class="row">
         <button class="btn primary" id="save" type="button" disabled>Uložit do váhy</button>
@@ -103,8 +91,8 @@ esp-web-install-button button{font:600 14px var(--font-body)}
       </div>
     </section>
 
-    <section class="step">
-      <h2><span class="n mono" style="color:var(--accent)">4</span> Kalibrace</h2>
+    <section class="sec">
+      <h2><span class="hexn">4</span>Kalibrace</h2>
       <p>Postup: prázdná váha → Tára. Doprostřed plošiny položte závaží se známou hmotností (převážené na ověřené váze), zadejte ji a klikněte na Kalibrovat. Nakonec určete teploměry: klikněte na tlačítko a zahřejte v dlani ten, který je přilepený na tenzometru.</p>
       <div class="live" id="live">
         <div><span>hmotnost</span><b id="lv-kg">–</b></div>
@@ -116,14 +104,14 @@ esp-web-install-button button{font:600 14px var(--font-body)}
       <div class="row">
         <button class="btn" id="livebtn" type="button" disabled>Živé měření</button>
         <button class="btn" id="tare" type="button" disabled>Tára (prázdná váha)</button>
-        <input id="calkg" type="number" step="0.01" min="0.1" placeholder="hmotnost závaží v kg" style="width:200px">
+        <input id="calkg" type="number" step="0.01" min="0.1" placeholder="hmotnost závaží v kg" style="width:14rem">
         <button class="btn" id="cal" type="button" disabled>Kalibrovat</button>
         <button class="btn" id="dsfind" type="button" disabled>Určit teploměry</button>
       </div>
     </section>
 
-    <section class="step">
-      <h2><span class="n mono" style="color:var(--accent)">5</span> Spustit</h2>
+    <section class="sec">
+      <h2><span class="hexn">5</span>Spustit</h2>
       <p>Když je vše nastavené, spusťte měření. Váha změří, odešle data a usne. Odpojte USB a připojte baterii a panel podle návodu.</p>
       <div class="row">
         <button class="btn primary" id="run" type="button" disabled>Spustit měření</button>
@@ -131,18 +119,18 @@ esp-web-install-button button{font:600 14px var(--font-body)}
       </div>
     </section>
 
-    <section class="step">
+    <section class="sec">
       <h2>Konzole</h2>
       <pre id="log" aria-live="polite"></pre>
       <div class="row">
-        <input id="cmd" placeholder="příkaz, např. help" style="flex:1;min-width:200px" disabled>
+        <input id="cmd" placeholder="příkaz, např. help" style="flex:1;min-width:12rem" disabled>
         <button class="btn" id="send" type="button" disabled>Odeslat</button>
       </div>
     </section>
+    </div>
   </div>
-
-  <footer><span>Zdrojový kód je na GitHubu pod licencí MIT. Instalátor používá <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.</span></footer>
-</div>
+</main>
+<footer class="foot"><p>Zdrojový kód je na GitHubu pod licencí MIT. Instalátor používá <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.</p></footer>
 <script type="module" src="vendor/esp-web-tools/install-button.js"></script>
 <script src="flash.js?v=9"></script>
 </body>
