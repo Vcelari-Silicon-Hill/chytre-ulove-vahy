@@ -171,7 +171,7 @@ html.bw .bw-only{display:inline}
 <div class="wrap">
 
 <header class="cover">
-  <div class="kicker">Chytré úly pro Silicon Hill · montážní návod · verze 9. 11. 2026<span class="bw-only"> · černobílá verze</span></div>
+  <div class="kicker">Chytré úly pro Silicon Hill · montážní návod · verze 10. 12. 2026<span class="bw-only"> · černobílá verze</span></div>
   <h1>Sestavení úlové váhy</h1>
   <p class="sub">Postup od krabice s díly po váhu, která stojí pod úlem a každých 15 minut posílá hmotnost a teplotu přes Wi-Fi. Návod platí pro jednu váhu. Jde o přestavbu nerezové plošinové váhy Steinberg: původní elektroniku nahrazuje deska LaskaKit Meteo Mini (ESP32-C3) s 24bitovým převodníkem NAU7802, napájení obstarává Li-Ion akumulátor dobíjený solárním panelem 6 W.</p>
   <ul class="facts">
@@ -403,9 +403,12 @@ html.bw .bw-only{display:inline}
   <h3>Tenzometr → Load Cell 2 Click <span class="t">≈ 10 min</span></h3>
   <ul>
     <li><strong>Nejdřív</strong> provlékněte kabel tenzometru maticí a tělem průchodky G1 do krabice. Po zapojení už to nepůjde.</li>
-    <li>Odizolujte 5–6 mm a vodiče zašroubujte do svorek na Clicku podle tabulky A v kap. 04 (bílý E+, černý E−, zelený A+, červený A−). Pokud má kabel stínění, dejte ho na GND Clicku.</li>
+    <li>Odizolujte 5–6 mm a vodiče zašroubujte do svorek na Clicku podle obrázku a tabulky A v kap. 04. Na desce nejsou popisky E+/E−/A+/A−: dvojice svorek se <strong>značkou odporu</strong> je signál (červený, zelený), dvojice <strong>„−“ a „+“</strong> je napájení můstku (černý na −, bílý na +). Pokud má kabel stínění, dejte ho na GND Clicku.</li>
     <li>Za každý vodič lehce zatáhněte, jestli drží.</li>
+    <li><strong>Kontrola bez napájení:</strong> multimetr na pípání, jeden hrot na pin GND Clicku, druhým projeďte 4 šrouby. Pípnout smí jen svorka „−“ s černým vodičem.</li>
+    <li>Kdyby při pozdějším oživení hmotnost při zatížení klesala, prohoďte červený a zelený.</li>
   </ul>
+  <div class="diagram"><img src="Tenzometr_na_Load_Cell_2_Click.png" alt="Load Cell 2 Click shora: svorky se značkou odporu nahoře vlevo pro červený a zelený vodič tenzometru, svorky − a + vpravo pro černý a bílý. Kabel µŠup: červená na 3V3 a černá na GND vlevo dole, modrá na SDA a žlutá na SCL vpravo." style="width:100%;height:auto;display:block"></div>
   <div class="done"><span class="box"></span> G1 navlečena · 4 vodiče ve svorkách</div>
 </section>
 
@@ -540,12 +543,12 @@ html.bw .bw-only{display:inline}
 <h3>A · Tenzometr → svorky Load Cell 2 Click (přes G1)</h3>
 <div class="tbl"><table>
 <tr><th>Vodič</th><th>Funkce</th><th>Svorka</th></tr>
-<tr><td><span class="dot" style="background:var(--w-white)"></span>bílý</td><td>E+ · napájení můstku</td><td>E+ / EXC+</td></tr>
-<tr><td><span class="dot" style="background:var(--w-black)"></span>černý</td><td>E− · napájení můstku</td><td>E− / EXC− / GND</td></tr>
-<tr><td><span class="dot" style="background:var(--w-green)"></span>zelený</td><td>A+ · signál</td><td>A+ / IN+</td></tr>
-<tr><td><span class="dot" style="background:var(--w-red)"></span>červený</td><td>A− · signál</td><td>A− / IN−</td></tr>
+<tr><td><span class="dot" style="background:var(--w-white)"></span>bílý</td><td>E+ · napájení můstku</td><td>„+“</td></tr>
+<tr><td><span class="dot" style="background:var(--w-black)"></span>černý</td><td>E− · napájení můstku</td><td>„−“ (GND)</td></tr>
+<tr><td><span class="dot" style="background:var(--w-green)"></span>zelený</td><td>A+ · signál</td><td>značka odporu</td></tr>
+<tr><td><span class="dot" style="background:var(--w-red)"></span>červený</td><td>A− · signál</td><td>značka odporu</td></tr>
 </table></div>
-<p class="cap">Barvy podle uživatele HoneyPi se stejnou váhou Steinberg. Rozhoduje fotka indikátoru a měření z kroku 2.</p>
+<p class="cap">Svorky podle potisku Clicku (obrázek v kroku 6). Barvy podle uživatele HoneyPi se stejnou váhou Steinberg; rozhoduje fotka indikátoru a měření z kroku 2. Pořadí červeného a zeleného jen určuje znaménko, při klesající hmotnosti je prohoďte.</p>
 
 <h3>C · 2× DS18B20 → µŠup IO (1-Wire)</h3>
 <div class="tbl"><table>
